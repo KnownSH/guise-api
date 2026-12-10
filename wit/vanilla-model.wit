@@ -1,0 +1,13 @@
+package guise:api@0.1.0;
+
+interface vanilla-model {
+    resource vanilla-part {
+        /// Sets the visibility of this vanilla part.
+        ///
+        /// Both `None` and `true` mean the part is visible, only
+        /// `false` makes the part invisible.
+        set-visible: func(state: option<bool>);
+    }
+
+    player: func() -> vanilla-part;
+}

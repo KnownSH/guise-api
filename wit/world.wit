@@ -1,0 +1,13 @@
+package guise:api@0.1.0;
+
+/// <sup>API Documentation for guise is directly based on
+/// [FiguraRewriteVSDocs](https://github.com/GrandpaScout/FiguraRewriteVSDocs).</sup>
+world api {
+    import vanilla-model;
+
+    import print: func(message: string);
+
+    export init: func();
+    export tick: func();
+    export render: func(partial-ticks: f32);
+}
