@@ -1,0 +1,13 @@
+[package]
+name = "guise-api"
+version = "0.1.0"
+edition = "2024"
+
+[features]
+small-alloc = ["dep:lol_alloc"]
+
+[dependencies]
+guise-macros = { path = "../guise-macros" }
+wit-bindgen = { version = "0.64", default-features = false, features = ["macros", "realloc"] }
+talc = "5"
+lol_alloc = { version = "0.4", optional = true }
