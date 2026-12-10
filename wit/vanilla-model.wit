@@ -10,4 +10,9 @@ interface vanilla-model {
     }
 
     player: func() -> vanilla-part;
+    armor: func() -> vanilla-part;
+    helmet: func() -> vanilla-part;
+    chestplate: func() -> vanilla-part;
+    leggings: func() -> vanilla-part;
+    boots: func() -> vanilla-part;
 }
