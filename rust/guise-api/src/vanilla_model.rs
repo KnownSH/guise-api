@@ -14,3 +14,23 @@ impl VanillaPart {
 pub fn player() -> VanillaPart {
     VanillaPart(raw::player())
 }
+
+pub fn armor() -> VanillaPart {
+    VanillaPart(raw::armor())
+}
+
+pub fn helmet() -> VanillaPart {
+    VanillaPart(raw::helmet())
+}
+
+pub fn chestplate() -> VanillaPart {
+    VanillaPart(raw::chestplate())
+}
+
+pub fn leggings() -> VanillaPart {
+    VanillaPart(raw::leggings())
+}
+
+pub fn boots() -> VanillaPart {
+    VanillaPart(raw::boots())
+}
