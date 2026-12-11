@@ -1,0 +1,14 @@
+﻿{
+  "$schema": "http://json.schemastore.org/template",
+  "author": "Guise",
+  "identity": "Guise.Script",
+  "name": "Guise avatar script",
+  "shortName": "guise-script",
+  "sourceName": "GuiseScript",
+  "classifications": ["Guise", "Wasm"],
+  "tags": {
+    "language": "C#",
+    "type": "project"
+  },
+  "preferNameDirectory": true
+}

@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="Guise.Api/Guise.Api.csproj" />
+  <Project Path="Guise.Generators/Guise.Generators.csproj" />
+  <Project Path="GuiseExample/GuiseExample.csproj" />
+</Solution>

@@ -1,0 +1,3 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+    <Import Project="..\Guise.Script.props" />
+</Project>
