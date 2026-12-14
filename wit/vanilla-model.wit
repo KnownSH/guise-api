@@ -1,6 +1,46 @@
 package guise:api@0.1.0;
 
 interface vanilla-model {
+    enum part-types {
+        all,
+        player,
+        inner-layer,
+        outer-layer,
+        head,
+        body,
+        left-arm,
+        right-arm,
+        left-leg,
+        right-leg,
+        hat,
+        jacket,
+        left-sleeve,
+        right-sleeve,
+        left-pants,
+        right-pants,
+        cape,
+        armor,
+        helmet,
+        helmet-item,
+        helmet-head,
+        helmet-hat,
+        chestplate,
+        chestplate-body,
+        chestplate-left-arm,
+        chestplate-right-arm,
+        leggings,
+        leggings-body,
+        leggings-left-leg,
+        leggings-right-leg,
+        boots,
+        boots-left-leg,
+        boots-right-leg,
+        elytra,
+        left-elytra,
+        right-elytra,
+        right-item,
+    }
+
     resource vanilla-part {
         /// Sets the visibility of this vanilla part.
         ///
@@ -9,10 +49,5 @@ interface vanilla-model {
         set-visible: func(state: option<bool>);
     }
 
-    player: func() -> vanilla-part;
-    armor: func() -> vanilla-part;
-    helmet: func() -> vanilla-part;
-    chestplate: func() -> vanilla-part;
-    leggings: func() -> vanilla-part;
-    boots: func() -> vanilla-part;
+    get: func(%type: part-types) -> vanilla-part;
 }

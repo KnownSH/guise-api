@@ -35,6 +35,7 @@ macro_rules! println {
     };
 }
 
+#[cfg(feature = "no-std")]
 #[panic_handler]
 fn panic(info: &PanicInfo) -> ! {
     print(&alloc::format!("{info}"));

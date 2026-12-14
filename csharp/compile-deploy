@@ -1,0 +1,7 @@
+﻿#!/usr/bin/env bash
+set -euo pipefail
+script_folder="$(cd "$(dirname "$0")" && pwd)"
+avatar_folder="$script_folder/../../figment/run/client/guise/avatars/DergCurrent"
+dotnet build "$script_folder/GuiseExample" -c Release
+rm -f "$avatar_folder"/*.wasm
+cp -f "$script_folder/GuiseExample/bin/Release/net10.0/wasi-wasm/native/GuiseExample.wasm" "$avatar_folder/"

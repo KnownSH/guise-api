@@ -1,2 +1,10 @@
+**/compile-deploy # this is a shell file i use to test hotloading quickly
+
 # rust
 rust/target
+
+# csharp
+csharp/.idea
+bin
+obj
+
