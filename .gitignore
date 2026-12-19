@@ -1,10 +1,15 @@
-**/compile-deploy # this is a shell file i use to test hotloading quickly
+# this is a shell file i use to test hotloading quickly
+compile-deploy
 
 # rust
 rust/target
+rust/Cargo.lock
 
 # csharp
 csharp/.idea
 bin
 obj
 
+# zig
+zig/.zig-cache
+zig/.zig-out

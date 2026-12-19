@@ -1,0 +1,7 @@
+.{
+    .name = .guise_api,
+    .version = "0.1.0",
+    .minimum_zig_version = "0.17.1",
+    .paths = .{""},
+    .fingerprint = 0x39dbf7ba86c86ea4,
+}

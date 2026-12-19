@@ -2,8 +2,6 @@
 
 extern crate alloc;
 
-use core::panic::PanicInfo;
-
 mod bindings {
     wit_bindgen::generate!({
         path: "../../wit",
@@ -37,7 +35,7 @@ macro_rules! println {
 
 #[cfg(feature = "no-std")]
 #[panic_handler]
-fn panic(info: &PanicInfo) -> ! {
+fn panic(info: &core::panic::PanicInfo) -> ! {
     print(&alloc::format!("{info}"));
     core::arch::wasm32::unreachable()
 }

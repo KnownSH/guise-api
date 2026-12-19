@@ -47,7 +47,16 @@ interface vanilla-model {
         /// Both `None` and `true` mean the part is visible, only
         /// `false` makes the part invisible.
         set-visible: func(state: option<bool>);
+
+        /// Gets if this vanilla part is visible.
+        /// 
+        /// Returns `none` if this part is following Minecraft's expected visibility.
+        get-visible: func() -> option<bool>;
+
+        /// Gets what Minecraft has set this parts visibility as.
+        get-origin-visible: func() -> bool;
     }
 
+    /// Gets the vanilla part for the given part-type.
     get: func(%type: part-types) -> vanilla-part;
 }
