@@ -1,5 +1,6 @@
 pub use crate::bindings::guise::api::vanilla_model::PartTypes;
 use crate::bindings::guise::api::vanilla_model::{self as raw};
+use crate::math::{OptionalVec3, Vec3};
 use core::cell::OnceCell;
 use pastey::paste;
 
@@ -23,12 +24,56 @@ impl VanillaPart {
         self.set_visible(visible)
     }
 
+    #[inline]
     pub fn get_visible(&self) -> impl Into<Option<bool>> {
        self.0.get_visible()
     }
 
+    #[inline]
     pub fn get_origin_visible(&self) -> bool {
        self.0.get_origin_visible()
+    }
+
+    pub fn set_pos(&self, pos: impl OptionalVec3) -> &VanillaPart {
+        self.0.set_pos(pos.into_optional().map(Into::into));
+        self
+    }
+
+    #[inline]
+    pub fn get_pos(&self) -> Option<Vec3> {
+        self.0.get_pos().map(Into::into)
+    }
+
+    pub fn pos(&self, pos: impl OptionalVec3) -> &VanillaPart {
+        self.set_pos(pos)
+    }
+
+    pub fn set_rot(&self, rot: impl OptionalVec3) -> &VanillaPart {
+        self.0.set_rot(rot.into_optional().map(Into::into));
+        self
+    }
+
+    #[inline]
+    pub fn get_rot(&self) -> Option<Vec3> {
+        self.0.get_rot().map(Into::into)
+    }
+
+    pub fn rot(&self, rot: impl OptionalVec3) -> &VanillaPart {
+        self.set_rot(rot)
+    }
+
+    pub fn set_scale(&self, scale: impl OptionalVec3) -> &VanillaPart {
+        self.0.set_scale(scale.into_optional().map(Into::into));
+        self
+    }
+
+    #[inline]
+    pub fn get_scale(&self) -> Option<Vec3> {
+        self.0.get_scale().map(Into::into)
+    }
+
+    pub fn scale(&self, scale: impl OptionalVec3) -> &VanillaPart {
+        self.set_scale(scale)
     }
 }
 

@@ -1,28 +1,25 @@
 use std::sync::Mutex;
 
 use guise::{
-    print,
-    vanilla_model::{self},
+    math::{Vec3, vec3}, print, println, vanilla_model::{self},
 };
 
 #[guise::init]
 fn main() {
     print("Hello, land!");
-    vanilla_model::all().set_visible(false);
-    //vanilla_model::get(PartTypes::All).set_visible(false);
+    //vanilla_model::all().set_visible(false);
+    //vanilla_model::elytra().set_visible(true);
 }
 
-static TICKS: Mutex<u32> = Mutex::new(0);
+static TICKS: Mutex<f32> = Mutex::new(0.0);
 
-#[guise::tick]
-fn tick() {
-    *TICKS.lock().unwrap() += 1;
+#[guise::render]
+fn tick(partial_ticks: f32) {
+    *TICKS.lock().unwrap() += partial_ticks / 200.0;
 
-    let current_tick = *TICKS.lock().unwrap();
-    if current_tick % 10 == 0 {
-        //vanilla_model::armor().set_visible(current_tick % 20 == 0);
-        //vanilla_model::player().set_visible(current_tick % 20 == 0);
-        vanilla_model::left_elytra().set_visible(current_tick % 20 == 0);
-        vanilla_model::right_elytra().set_visible(current_tick % 20 != 0);
-    }
+    let head = vanilla_model::head();
+    head.set_scale(Vec3::splat(TICKS.lock().unwrap().sin() * 2.0 + 1.0));
+
+    let hat = vanilla_model::hat();
+    hat.set_scale(Vec3::splat(TICKS.lock().unwrap().sin() * 2.0 + 1.0));
 }

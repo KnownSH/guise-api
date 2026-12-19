@@ -10,7 +10,8 @@ mod bindings {
 }
 
 pub mod vanilla_model;
-
+pub mod math;
+pub use glam;
 pub use guise_macros::{init, render, tick};
 
 #[cfg(not(feature = "small-alloc"))]

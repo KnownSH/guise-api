@@ -1,6 +1,8 @@
 package guise:api@0.1.0;
 
 interface vanilla-model {
+    use math.{vec3};
+
     enum part-types {
         all,
         player,
@@ -55,6 +57,18 @@ interface vanilla-model {
 
         /// Gets what Minecraft has set this parts visibility as.
         get-origin-visible: func() -> bool;
+
+        set-pos: func(pos: option<vec3>);
+
+        get-pos: func() -> option<vec3>;
+
+        set-rot: func(rot: option<vec3>);
+
+        get-rot: func() -> option<vec3>;
+
+        set-scale: func(scale: option<vec3>);
+        
+        get-scale: func() -> option<vec3>;
     }
 
     /// Gets the vanilla part for the given part-type.

@@ -9,7 +9,12 @@ no-std = []
 
 [dependencies]
 guise-macros = { path = "../guise-macros" }
-wit-bindgen = { version = "0.64", default-features = false, features = ["macros", "realloc"] }
 talc = "5"
 lol_alloc = { version = "0.4", optional = true }
 pastey = "0.2.3"
+glam = { version = "0.34.3", default-features = false, features = ["libm"] }
+
+[dependencies.wit-bindgen]
+version = "0.64"
+default-features = false
+features = ["macros", "realloc"]

@@ -1,0 +1,9 @@
+package guise:api@0.1.0;
+
+interface math {
+   record vec3 {
+      x: f32,
+      y: f32,
+      z: f32,
+   }
+}
