@@ -1,25 +1,23 @@
-use std::sync::Mutex;
+#![no_main]
 
-use guise::{
-    math::{Vec3, vec3}, print, println, vanilla_model::{self},
-};
+use std::cell::Cell;
+
+use guise::{math::{HostMath, Vec3}, print, vanilla_model};
 
 #[guise::init]
 fn main() {
     print("Hello, land!");
-    //vanilla_model::all().set_visible(false);
-    //vanilla_model::elytra().set_visible(true);
 }
 
-static TICKS: Mutex<f32> = Mutex::new(0.0);
+thread_local! {
+    static TICKS: Cell<f32> = const { Cell::new(0.0) };
+}
 
 #[guise::render]
 fn tick(partial_ticks: f32) {
-    *TICKS.lock().unwrap() += partial_ticks / 200.0;
+    let ticks = TICKS.get() + partial_ticks / 200.0;
+    TICKS.set(ticks);
 
-    let head = vanilla_model::head();
-    head.set_scale(Vec3::splat(TICKS.lock().unwrap().sin() * 2.0 + 1.0));
-
-    let hat = vanilla_model::hat();
-    hat.set_scale(Vec3::splat(TICKS.lock().unwrap().sin() * 2.0 + 1.0));
+    let scale = Vec3::splat(ticks.host_sin() * 2.0 + 1.0);
+    vanilla_model::all().set_group_scale(scale);
 }

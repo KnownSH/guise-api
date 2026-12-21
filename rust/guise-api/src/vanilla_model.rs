@@ -1,90 +1,89 @@
 pub use crate::bindings::guise::api::vanilla_model::PartTypes;
+
 use crate::bindings::guise::api::vanilla_model::{self as raw};
+use crate::cache::SlotArray;
 use crate::math::{OptionalVec3, Vec3};
-use core::cell::OnceCell;
 use pastey::paste;
 
 pub struct VanillaPart(raw::VanillaPart);
+
+// A lot of vanilla props follow the exact same layout sob.
+// Called a tiddlywink cause the word came to mind as i was writing thos.
+macro_rules! vec3_tiddlywink {
+    ($($name:ident = $desc:literal),* $(,)?) => {
+        paste! {
+            $(
+                #[doc = concat!("Sets the ", $desc, " of this vanilla part.")]
+                #[doc = ""]
+                #[doc = "Passing 'None' removes the value. Chainable."]
+                #[inline]
+                pub fn [<set_ $name>](&self, $name: impl OptionalVec3) -> &Self {
+                    self.0.[<set_ $name>]($name.into_optional().map(Into::into));
+                    self
+                }
+
+                #[doc = concat!("Returns the ", $desc, " of this vanilla part, if set.")]
+                #[inline]
+                pub fn [<get_ $name>](&self) -> Option<Vec3> {
+                    self.0.[<get_ $name>]().map(Into::into)
+                }
+
+                #[doc = concat!("Sets the ", $desc, " of this vanilla part.")]
+                #[doc = ""]
+                #[doc = concat!("Alias of [`VanillaPart::set_", stringify!($name), "`].")]
+                #[inline]
+                pub fn $name(&self, $name: impl OptionalVec3) -> &Self {
+                    self.[<set_ $name>]($name)
+                }
+            )*
+        }
+    };
+}
 
 impl VanillaPart {
     /// Sets the visibility of this vanilla part.
     ///
     /// Both `None` and `true` mean the part is visible, only `false` makes the part invisible.
-    pub fn set_visible(&self, visible: impl Into<Option<bool>>) -> &VanillaPart {
+    /// Chainable.
+    #[inline]
+    pub fn set_visible(&self, visible: impl Into<Option<bool>>) -> &Self {
         self.0.set_visible(visible.into());
         self
     }
 
-    /// *Alias of `VanillaPart.set_visible()`*
-    ///
     /// Sets the visibility of this vanilla part.
     ///
-    /// Both `None` and `true` mean the part is visible, only `false` makes the part invisible.
-    pub fn visible(&self, visible: impl Into<Option<bool>>) -> &VanillaPart {
+    /// Alias of [VanillaPart::set_visible()].
+    #[inline]
+    pub fn visible(&self, visible: impl Into<Option<bool>>) -> &Self {
         self.set_visible(visible)
     }
 
+    /// Gets if this vanilla part is visible.
     #[inline]
-    pub fn get_visible(&self) -> impl Into<Option<bool>> {
-       self.0.get_visible()
+    pub fn get_visible(&self) -> Option<bool> {
+        self.0.get_visible()
     }
 
+    /// Gets whether Minecraft has set this vanilla part as visible or not.
     #[inline]
     pub fn get_origin_visible(&self) -> bool {
-       self.0.get_origin_visible()
+        self.0.get_origin_visible()
     }
 
-    pub fn set_pos(&self, pos: impl OptionalVec3) -> &VanillaPart {
-        self.0.set_pos(pos.into_optional().map(Into::into));
-        self
-    }
-
-    #[inline]
-    pub fn get_pos(&self) -> Option<Vec3> {
-        self.0.get_pos().map(Into::into)
-    }
-
-    pub fn pos(&self, pos: impl OptionalVec3) -> &VanillaPart {
-        self.set_pos(pos)
-    }
-
-    pub fn set_rot(&self, rot: impl OptionalVec3) -> &VanillaPart {
-        self.0.set_rot(rot.into_optional().map(Into::into));
-        self
-    }
-
-    #[inline]
-    pub fn get_rot(&self) -> Option<Vec3> {
-        self.0.get_rot().map(Into::into)
-    }
-
-    pub fn rot(&self, rot: impl OptionalVec3) -> &VanillaPart {
-        self.set_rot(rot)
-    }
-
-    pub fn set_scale(&self, scale: impl OptionalVec3) -> &VanillaPart {
-        self.0.set_scale(scale.into_optional().map(Into::into));
-        self
-    }
-
-    #[inline]
-    pub fn get_scale(&self) -> Option<Vec3> {
-        self.0.get_scale().map(Into::into)
-    }
-
-    pub fn scale(&self, scale: impl OptionalVec3) -> &VanillaPart {
-        self.set_scale(scale)
+    vec3_tiddlywink! {
+        pos = "position",
+        rot = "rotation",
+        scale = "scale",
+        group_scale = "group scale",
+        group_scale_anchor = "group scale anchor",
     }
 }
 
-struct PartCache([OnceCell<VanillaPart>; PART_COUNT]);
+static PARTS: SlotArray<VanillaPart, PART_COUNT> = SlotArray::new();
 
-unsafe impl Sync for PartCache {}
-
-static PARTS: PartCache = PartCache([const { OnceCell::new() }; PART_COUNT]);
-
-pub fn get(type_: PartTypes) -> &'static VanillaPart {
-    PARTS.0[type_ as usize].get_or_init(|| VanillaPart(raw::get(type_)))
+pub fn get(part: PartTypes) -> &'static VanillaPart {
+    PARTS.get_or_init(part as usize, || VanillaPart(raw::get(part)))
 }
 
 macro_rules! part_getters {

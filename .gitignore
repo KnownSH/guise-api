@@ -3,7 +3,7 @@ compile-deploy
 
 # rust
 rust/target
-rust/Cargo.lock
+Cargo.lock
 
 # csharp
 csharp/.idea

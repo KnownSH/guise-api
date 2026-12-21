@@ -59,16 +59,19 @@ interface vanilla-model {
         get-origin-visible: func() -> bool;
 
         set-pos: func(pos: option<vec3>);
-
         get-pos: func() -> option<vec3>;
 
         set-rot: func(rot: option<vec3>);
-
         get-rot: func() -> option<vec3>;
 
         set-scale: func(scale: option<vec3>);
-        
         get-scale: func() -> option<vec3>;
+
+        set-group-scale: func(scale: option<vec3>);
+        get-group-scale: func() -> option<vec3>;
+
+        set-group-scale-anchor: func(anchor: option<vec3>);
+        get-group-scale-anchor: func() -> option<vec3>;
     }
 
     /// Gets the vanilla part for the given part-type.

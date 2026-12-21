@@ -6,4 +6,7 @@ interface math {
       y: f32,
       z: f32,
    }
+
+   sin-f64: func(x: f64) -> f64;
+   sin-f32: func(x: f32) -> f32;
 }

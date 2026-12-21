@@ -1,0 +1,4 @@
+disallowed-methods = [
+    { path = "f32::sin", reason = "Using HostMath::host_sin will reduce WASM binary size, it works the same too!", replacement = "host_sin" },
+    { path = "f64::sin", reason = "Using HostMath::host_sin will reduce WASM binary size, it works the same too!", replacement = "host_sin" },
+]

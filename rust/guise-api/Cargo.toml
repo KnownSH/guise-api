@@ -4,12 +4,14 @@ version = "0.1.0"
 edition = "2024"
 
 [features]
+default = ["std", "allocator"]
+std = []
+allocator = ["dep:talc"]
 small-alloc = ["dep:lol_alloc"]
-no-std = []
 
 [dependencies]
 guise-macros = { path = "../guise-macros" }
-talc = "5"
+talc = { version = "5", optional = true }
 lol_alloc = { version = "0.4", optional = true }
 pastey = "0.2.3"
 glam = { version = "0.34.3", default-features = false, features = ["libm"] }
@@ -18,3 +20,6 @@ glam = { version = "0.34.3", default-features = false, features = ["libm"] }
 version = "0.64"
 default-features = false
 features = ["macros", "realloc"]
+
+[lints.clippy]
+disallowed_methods = "deny"

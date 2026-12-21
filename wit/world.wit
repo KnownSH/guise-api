@@ -4,6 +4,7 @@ package guise:api@0.1.0;
 /// [FiguraRewriteVSDocs](https://github.com/GrandpaScout/FiguraRewriteVSDocs).</sup>
 world api {
     import vanilla-model;
+    import math;
 
     import print: func(message: string);
 

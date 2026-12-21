@@ -1,4 +1,23 @@
-pub use glam::{vec3, Vec3};
+pub use crate::bindings::guise::api::math::{sin_f32, sin_f64};
+pub use glam::{Vec3, vec3};
+
+pub trait HostMath {
+    fn host_sin(self) -> Self;
+}
+
+impl HostMath for f32 {
+    #[inline]
+    fn host_sin(self) -> f32 {
+        crate::math::sin_f32(self)
+    }
+}
+
+impl HostMath for f64 {
+    #[inline]
+    fn host_sin(self) -> f64 {
+        crate::math::sin_f64(self)
+    }
+}
 
 use crate::bindings::guise::api::math::Vec3 as WitVec3;
 

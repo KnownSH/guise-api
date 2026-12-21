@@ -1,5 +1,6 @@
 [build]
 target = "wasm32-unknown-unknown"
+rustc-workspace-wrapper = "clippy-driver"
 
 [target.wasm32-unknown-unknown]
 rustflags = ["-C", "target-feature=+simd128"]
