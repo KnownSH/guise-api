@@ -1,6 +1,0 @@
-#!/usr/bin/env bash
-set -euo pipefail
-script_folder="$(cd "$(dirname "$0")" && pwd)"
-cargo build --release -p guise-example --manifest-path "$script_folder/Cargo.toml"
-cp -f "$script_folder/target/wasm32-unknown-unknown/release/guise_example.wasm" \
-      "$script_folder/../../figment/run/client/guise/avatars/DergCurrent/"
