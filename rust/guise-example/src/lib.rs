@@ -18,6 +18,6 @@ fn tick(partial_ticks: f32) {
     let ticks = TICKS.get() + partial_ticks / 200.0;
     TICKS.set(ticks);
 
-    let scale = Vec3::splat(ticks.host_sin() * 2.0 + 1.0);
+    let scale = Vec3::splat(ticks.host_sin() * 2.0);
     vanilla_model::all().set_group_scale(scale);
 }

@@ -77,6 +77,7 @@ impl VanillaPart {
         scale = "scale",
         group_scale = "group scale",
         group_scale_anchor = "group scale anchor",
+        offset_rot = "offset rotation",
     }
 }
 
