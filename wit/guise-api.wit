@@ -14,7 +14,6 @@ interface math {
     acos-f32: func(x: f32) -> f32;
     atan2-f32: func(y: f32, x: f32) -> f32;
     exp-f32: func(x: f32) -> f32;
-    ln-f32: func(x: f32) -> f32;
     pow-f32: func(base: f32, exponent: f32) -> f32;
     sin-f64: func(x: f64) -> f64;
     cos-f64: func(x: f64) -> f64;
