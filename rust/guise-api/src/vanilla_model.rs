@@ -71,6 +71,18 @@ impl VanillaPart {
         self.0.get_origin_visible()
     }
 
+    /// Gets the position Minecraft has given this vanilla part, if it has one.
+    #[inline]
+    pub fn get_origin_pos(&self) -> Option<Vec3> {
+        self.0.get_origin_pos().map(Into::into)
+    }
+
+    /// Gets the rotation Minecraft has given this vanilla part, if it has one.
+    #[inline]
+    pub fn get_origin_rot(&self) -> Option<Vec3> {
+        self.0.get_origin_rot().map(Into::into)
+    }
+
     vec3_tiddlywink! {
         pos = "position",
         rot = "rotation",
@@ -78,6 +90,7 @@ impl VanillaPart {
         group_scale = "group scale",
         group_scale_anchor = "group scale anchor",
         offset_rot = "offset rotation",
+        offset_scale = "offset scale",
     }
 }
 

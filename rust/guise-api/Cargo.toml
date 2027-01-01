@@ -5,7 +5,7 @@ edition = "2024"
 
 [features]
 default = ["std", "allocator"]
-std = []
+std = ["glam/std"]
 allocator = ["dep:talc"]
 small-alloc = ["dep:lol_alloc"]
 
@@ -14,7 +14,7 @@ guise-macros = { path = "../guise-macros" }
 talc = { version = "5", optional = true }
 lol_alloc = { version = "0.4", optional = true }
 pastey = "0.2.3"
-glam = { version = "0.34.3", default-features = false, features = ["libm"] }
+glam = { version = "0.34.3", default-features = false, features = ["nostd-libm"] }
 
 [dependencies.wit-bindgen]
 version = "0.64"

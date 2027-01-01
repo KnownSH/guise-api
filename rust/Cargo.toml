@@ -5,4 +5,4 @@ members = ["guise-api", "guise-macros", "guise-example"]
 [profile.release]
 opt-level = "s"
 lto = true
-strip = true
+strip = false

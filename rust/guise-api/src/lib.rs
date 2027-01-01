@@ -6,10 +6,12 @@ mod bindings {
     wit_bindgen::generate!({
         path: "../../wit",
         world: "guise:api/api",
+        generate_all,
     });
 }
 
 mod cache;
+mod host_math;
 
 pub mod math;
 pub mod vanilla_model;
