@@ -1,0 +1,9 @@
+package guise:wasm-api@0.1.0;
+
+interface math {
+    sin: func(value: f32) -> f32;
+}
+
+world api {
+    export math;
+}
