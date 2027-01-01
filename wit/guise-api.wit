@@ -85,6 +85,7 @@ world api {
     import math;
     import vanilla-model;
 
+    import guise:wasm-api/math@0.1.0;
     import print: func(message: string);
     export init: func();
     export tick: func();
