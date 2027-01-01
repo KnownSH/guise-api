@@ -8,7 +8,17 @@ interface math {
     }
 
     sin-f32: func(x: f32) -> f32;
+    cos-f32: func(x: f32) -> f32;
+    tan-f32: func(x: f32) -> f32;
+    asin-f32: func(x: f32) -> f32;
+    acos-f32: func(x: f32) -> f32;
+    atan2-f32: func(y: f32, x: f32) -> f32;
+    exp-f32: func(x: f32) -> f32;
+    ln-f32: func(x: f32) -> f32;
+    pow-f32: func(base: f32, exponent: f32) -> f32;
     sin-f64: func(x: f64) -> f64;
+    cos-f64: func(x: f64) -> f64;
+    pow-f64: func(base: f64, exponent: f64) -> f64;
 }
 
 interface vanilla-model {
